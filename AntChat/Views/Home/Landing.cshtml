@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Welcome";
+    Layout = "_Layout";
+}
+
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; background: radial-gradient(circle at 50% 50%, #f0f7ff 0%, #ffffff 100%);">
+    <div style="font-size: 64px; margin-bottom: 24px;">🐜</div>
+    <h1 style="font-size: 48px; font-weight: 800; margin-bottom: 16px; letter-spacing: -1px;">Meet AntChat</h1>
+    <p style="font-size: 20px; color: var(--text-secondary); max-width: 600px; line-height: 1.6; margin-bottom: 40px;">
+        The enterprise-grade AI assistant powered by Gemini. Experience real-time streaming, persistent history, and professional design.
+    </p>
+    
+    <div style="display: flex; gap: 16px;">
+        <a asp-controller="Auth" asp-action="Signup" class="btn btn-primary" style="padding: 12px 32px; font-size: 16px; border-radius: 8px;">Get Started for Free</a>
+        <a asp-controller="Auth" asp-action="Login" class="btn" style="padding: 12px 32px; font-size: 16px; border-radius: 8px;">Sign In</a>
+    </div>
+
+    <div style="margin-top: 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 1000px;">
+        <div class="card" style="padding: 24px; text-align: left;">
+            <div style="font-size: 24px; margin-bottom: 12px;">⚡</div>
+            <h3 style="margin-bottom: 8px;">Real-time Streaming</h3>
+            <p style="font-size: 14px; color: var(--text-secondary);">Watch Gemini think and respond in real-time with chunked HTTP streaming.</p>
+        </div>
+        <div class="card" style="padding: 24px; text-align: left;">
+            <div style="font-size: 24px; margin-bottom: 12px;">🗄️</div>
+            <h3 style="margin-bottom: 8px;">Persistent History</h3>
+            <p style="font-size: 14px; color: var(--text-secondary);">Your conversations are securely stored in PostgreSQL. Never lose a thought.</p>
+        </div>
+        <div class="card" style="padding: 24px; text-align: left;">
+            <div style="font-size: 24px; margin-bottom: 12px;">🎨</div>
+            <h3 style="margin-bottom: 8px;">Modern Design</h3>
+            <p style="font-size: 14px; color: var(--text-secondary);">Styled with Ant Design principles for a professional and efficient experience.</p>
+        </div>
+    </div>
+</div>

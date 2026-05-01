@@ -187,3 +187,4 @@ C:\Users\solo\Desktop\chatbot\AntChat\obj\Debug\net10.0\refint\AntChat.dll
 C:\Users\solo\Desktop\chatbot\AntChat\obj\Debug\net10.0\AntChat.pdb
 C:\Users\solo\Desktop\chatbot\AntChat\obj\Debug\net10.0\AntChat.genruntimeconfig.cache
 C:\Users\solo\Desktop\chatbot\AntChat\obj\Debug\net10.0\ref\AntChat.dll
+C:\Users\solo\Desktop\chatbot\AntChat\obj\Debug\net10.0\AntChat.sourcelink.json

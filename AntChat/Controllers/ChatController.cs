@@ -48,6 +48,17 @@ namespace AntChat.Controllers
             return Json(session);
         }
 
+        [HttpPost]
+        public async Task<IActionResult> DeleteSession(Guid sessionId)
+        {
+            var session = await _context.ChatSessions.FindAsync(sessionId);
+            if (session == null || session.Username != User.Identity?.Name) return NotFound();
+
+            _context.ChatSessions.Remove(session);
+            await _context.SaveChangesAsync();
+            return Ok();
+        }
+
         [HttpGet]
         public async Task<IActionResult> History(Guid sessionId)
         {
@@ -144,11 +155,12 @@ namespace AntChat.Controllers
         {
             Response.ContentType = "text/event-stream";
             var writer = new StreamWriter(Response.Body);
+            var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
             while (!cancellationToken.IsCancellationRequested)
             {
                 var update = await _sseChannel.Reader.ReadAsync(cancellationToken);
-                var json = JsonSerializer.Serialize(update);
+                var json = JsonSerializer.Serialize(update, options);
                 await writer.WriteAsync($"data: {json}\n\n");
                 await writer.FlushAsync();
             }

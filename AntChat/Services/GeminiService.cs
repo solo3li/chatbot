@@ -17,7 +17,8 @@ namespace AntChat.Services
 
         public async IAsyncEnumerable<string> StreamResponseAsync(string prompt, [EnumeratorCancellation] CancellationToken cancellationToken = default)
         {
-            var url = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:streamGenerateContent?key={_apiKey}";
+            // Use alt=sse for easier line-by-line parsing
+            var url = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:streamGenerateContent?alt=sse&key={_apiKey}";
 
             var requestBody = new
             {
@@ -44,29 +45,24 @@ namespace AntChat.Services
             while ((line = await reader.ReadLineAsync(cancellationToken)) != null)
             {
                 if (string.IsNullOrWhiteSpace(line)) continue;
+                if (!line.StartsWith("data: ")) continue;
 
-                // Gemini streaming returns a JSON array of candidates in chunks
-                // Each chunk is wrapped in [ ... ] or starts with , 
-                var cleanedLine = line.Trim();
-                if (cleanedLine.StartsWith("[") || cleanedLine.StartsWith(",") || cleanedLine.StartsWith("]"))
+                var jsonData = line.Substring(6).Trim();
+                if (string.IsNullOrEmpty(jsonData)) continue;
+
+                using var doc = JsonDocument.Parse(jsonData);
+                if (doc.RootElement.TryGetProperty("candidates", out var candidates) && candidates.GetArrayLength() > 0)
                 {
-                    cleanedLine = cleanedLine.TrimStart('[', ',', ']').TrimEnd(']');
-                }
-
-                if (string.IsNullOrEmpty(cleanedLine)) continue;
-
-                using var doc = JsonDocument.Parse(cleanedLine);
-                if (doc.RootElement.TryGetProperty("candidates", out var candidates))
-                {
-                    var text = candidates[0]
-                        .GetProperty("content")
-                        .GetProperty("parts")[0]
-                        .GetProperty("text")
-                        .GetString();
-
-                    if (!string.IsNullOrEmpty(text))
+                    var firstCandidate = candidates[0];
+                    if (firstCandidate.TryGetProperty("content", out var candidateContent) && 
+                        candidateContent.TryGetProperty("parts", out var parts) && 
+                        parts.GetArrayLength() > 0)
                     {
-                        yield return text;
+                        var text = parts[0].GetProperty("text").GetString();
+                        if (!string.IsNullOrEmpty(text))
+                        {
+                            yield return text;
+                        }
                     }
                 }
             }

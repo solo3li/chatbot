@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AntChat")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9f4fb2687956173f4df0d43cfbdfe2caa69cbfdd")]
 [assembly: System.Reflection.AssemblyProductAttribute("AntChat")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AntChat")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
