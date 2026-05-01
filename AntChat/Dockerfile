@@ -1,26 +1,31 @@
 # Build Stage
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
 WORKDIR /src
 COPY . .
 RUN dotnet restore
 RUN dotnet publish -c Release -o /app/publish
 
 # Runtime Stage
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine
 WORKDIR /app
 
-# Install PostgreSQL 15 and sudo
-RUN apt-get update && apt-get install -y \
-    postgresql-15 \
+# Install PostgreSQL, bash, sudo, and sed for Alpine
+RUN apk update && apk add --no-cache \
+    postgresql \
+    postgresql-client \
+    bash \
     sudo \
-    && rm -rf /var/lib/apt/lists/*
+    sed \
+    && mkdir -p /run/postgresql \
+    && chown -R postgres:postgres /run/postgresql \
+    && touch /var/log/postgresql.log \
+    && chown postgres:postgres /var/log/postgresql.log
 
 # Copy the published app
 COPY --from=build /app/publish .
 
-# Copy and set permissions for entrypoint
+# Copy and fix line endings for entrypoint
 COPY entrypoint.sh .
-RUN apt-get update && apt-get install -y sed && rm -rf /var/lib/apt/lists/*
 RUN sed -i 's/\r$//' entrypoint.sh
 RUN chmod +x entrypoint.sh
 
@@ -29,4 +34,4 @@ ENV ASPNETCORE_URLS=http://+:80
 EXPOSE 80
 
 # Run everything via the entrypoint script
-ENTRYPOINT ["./entrypoint.sh"]
+ENTRYPOINT ["/bin/bash", "./entrypoint.sh"]
