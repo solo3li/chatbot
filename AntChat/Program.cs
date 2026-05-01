@@ -38,6 +38,13 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+// Auto-migrate database
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.Migrate();
+}
+
 app.MapStaticAssets();
 
 app.MapControllerRoute(
